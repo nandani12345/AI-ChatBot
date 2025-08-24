@@ -1,0 +1,320 @@
+/* src/App.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f7fa;
+  color: #333;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+
+/* Left Panel */
+.left-panel {
+  flex: 1;
+  background: white;
+  padding: 20px;
+  overflow-y: auto;
+  border-right: 1px solid #e1e5e9;
+}
+
+.left-panel h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #1a1a1a;
+}
+
+/* File Upload Zone */
+.file-drop-zone {
+  border: 2px dashed #d1d5da;
+  border-radius: 8px;
+  padding: 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.file-drop-zone:hover {
+  border-color: #4f46e5;
+  background-color: #f8f9fa;
+}
+
+.file-drop-zone .icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 12px;
+  display: inline-block;
+}
+
+.file-drop-zone p {
+  font-size: 14px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+.file-drop-zone span {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* Text Input Area */
+.text-area-group {
+  margin-top: 24px;
+}
+
+.text-area-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5da;
+  border-radius: 6px;
+  font-size: 14px;
+  resize: none;
+  margin-bottom: 12px;
+}
+
+.text-area-group button {
+  width: 100%;
+  padding: 10px;
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.text-area-group button:hover {
+  background-color: #4338ca;
+}
+
+/* URL Share */
+.url-share {
+  margin-top: 24px;
+}
+
+.url-share input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5da;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.url-share button {
+  padding: 8px 16px;
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Added Items */
+.added-items {
+  margin-top: 24px;
+}
+
+.added-items li {
+  list-style: none;
+  padding: 8px 12px;
+  background-color: #f8f9fa;
+  border: 1px solid #e1e5e9;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.added-items li svg {
+  width: 16px;
+  height: 16px;
+  fill: #6b7280;
+}
+
+/* Right Panel - Chat */
+.right-panel {
+  width: 1200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.right-panel-header {
+  padding: 16px 20px;
+  background-color: white;
+  border-bottom: 1px solid #e1e5e9;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.right-panel-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #1a1a1a;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: #f8f9fa;
+}
+
+.message {
+  margin-bottom: 16px;
+  max-width: 80%;
+  word-wrap: break-word;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* User Message (Right-aligned) */
+.user-message {
+  background-color: white;
+  border: 1px solid #d1d5da;
+  align-self: flex-end;
+  margin-left: auto;
+}
+
+/* AI Message (Left-aligned) */
+.ai-message {
+  background-color: #e1e5e9;
+  align-self: flex-start;
+  margin-right: auto;
+  border: 1px solid #d1d5da;
+}
+
+.message .avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: white;
+  background-color: #4f46e5;
+  flex-shrink: 0;
+}
+
+.message .content {
+  flex: 1;
+}
+
+.message .time {
+  font-size: 10px;
+  color: #9ca3af;
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* Typing Indicator */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  max-width: 80%;
+  padding: 12px;
+  background-color: #e1e5e9;
+  border-radius: 12px;
+  border: 1px solid #d1d5da;
+  align-self: flex-start;
+}
+
+.typing-indicator .dots {
+  display: flex;
+  gap: 4px;
+}
+
+.typing-indicator .dot {
+  width: 6px;
+  height: 6px;
+  background-color: #6b7280;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator .dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator .dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: #4f46e5;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* Chat Input */
+.chat-input {
+  padding: 16px;
+  background-color: white;
+  border-top: 1px solid #e1e5e9;
+  display: flex;
+  gap: 12px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #d1d5da;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.chat-input button {
+  padding: 12px 20px;
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
